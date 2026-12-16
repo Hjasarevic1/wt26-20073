@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>LV7 - Zadatak 1</title>
+    <style>
+        .okvir {
+            width: 500px;
+            border: 1px solid black;
+            font-family: "Times New Roman", serif;
+        }
+        .meni {
+            padding: 8px 10px;
+            border-bottom: 1px solid black;
+        }
+        .meni a {
+            margin-right: 10px;
+            color: blue;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        #sadrzaj {
+            padding: 10px;
+            min-height: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="okvir">
+        <div class="meni">
+            <a href="#" onclick="ucitajStranicu('stranica1.html'); return false;">Stranica 1</a>
+            <a href="#" onclick="ucitajStranicu('stranica2.html'); return false;">Stranica 2</a>
+            <a href="#" onclick="ucitajStranicu('stranica3.html'); return false;">Stranica 3</a>
+        </div>
+        <div id="sadrzaj"></div>
+    </div>
+
+    <script>
+        function ucitajStranicu(nazivDatoteke) {
+            var ajax = new XMLHttpRequest();
+            ajax.onreadystatechange = function() {
+                if (ajax.readyState == 4 && ajax.status == 200) {
+                    document.getElementById("sadrzaj").innerHTML = ajax.responseText;
+                }
+            };
+            ajax.open("GET", nazivDatoteke, true);
+            ajax.send();
+        }
+
+        // Automatsko učitavanje prve stranice prilikom otvaranja
+        window.onload = function() {
+            ucitajStranicu('stranica1.html');
+        };
+    </script>
+
+</body>
+</html>

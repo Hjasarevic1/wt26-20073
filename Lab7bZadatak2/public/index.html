@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>LV7 - Zadatak 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .kontejner { display: flex; gap: 20px; margin-bottom: 15px; }
+        .kartica { border: 1px solid #333; padding: 15px; width: 250px; }
+        .status { font-style: italic; color: #555; }
+    </style>
+</head>
+<body>
+
+    <h2>Stanje resursa</h2>
+
+    <div class="kontejner">
+        <div class="kartica" id="resurs1-box">
+            <h3>Resurs 1</h3>
+            <p id="r1-podaci">Nema podataka</p>
+            <p class="status" id="r1-status">Spremno</p>
+        </div>
+
+        <div class="kartica" id="resurs2-box">
+            <h3>Resurs 2</h3>
+            <p id="r2-podaci">Nema podataka</p>
+            <p class="status" id="r2-status">Spremno</p>
+        </div>
+    </div>
+
+    <button id="btnOsvjezi" onclick="osvjeziSve()">Osvježi podatke</button>
+
+    <script>
+        let zavrsenihZahtjeva = 0;
+
+        function provjeriKraj() {
+            zavrsenihZahtjeva++;
+            if (zavrsenihZahtjeva === 2) {
+                document.getElementById('btnOsvjezi').disabled = false;
+            }
+        }
+
+        function ucitajResurs(url, podaciId, statusId) {
+            const podaciEl = document.getElementById(podaciId);
+            const statusEl = document.getElementById(statusId);
+
+            statusEl.textContent = "Učitavanje...";
+
+            const ajax = new XMLHttpRequest();
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState === 4) {
+                    if (ajax.status === 200) {
+                        try {
+                            const data = JSON.parse(ajax.responseText);
+                            podaciEl.textContent = data.naziv + ": " + data.vrijednost;
+                            statusEl.textContent = "Uspješno dohvaćeno";
+                        } catch (e) {
+                            statusEl.textContent = "Greška pri obradi odgovora";
+                        }
+                    } else {
+                        statusEl.textContent = "Greška sa serverom (" + ajax.status + ")";
+                    }
+                    provjeriKraj();
+                }
+            };
+            ajax.open("GET", url, true);
+            ajax.send();
+        }
+
+        function osvjeziSve() {
+            zavrsenihZahtjeva = 0;
+            document.getElementById('btnOsvjezi').disabled = true;
+
+            ucitajResurs('/resurs1', 'r1-podaci', 'r1-status');
+            ucitajResurs('/resurs2', 'r2-podaci', 'r2-status');
+        }
+    </script>
+
+</body>
+</html>

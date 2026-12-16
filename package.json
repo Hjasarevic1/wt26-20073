@@ -1,5 +1,25 @@
 {
   "dependencies": {
     "express": "^5.3.0"
-  }
+  },
+  "name": "wt26-20073",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Lab7Zadatak1.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hjasarevic1/wt26-20073.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Hjasarevic1/wt26-20073/issues"
+  },
+  "homepage": "https://github.com/Hjasarevic1/wt26-20073#readme"
 }
