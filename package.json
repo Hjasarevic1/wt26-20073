@@ -1,0 +1,27 @@
+{
+  "name": "wt26-20073",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hjasarevic1/wt26-20073.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Hjasarevic1/wt26-20073/issues"
+  },
+  "homepage": "https://github.com/Hjasarevic1/wt26-20073#readme",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pug": "^3.0.4"
+  }
+}

@@ -1,0 +1,34 @@
+doctype html
+html(lang='bs')
+  head
+    meta(charset='UTF-8')
+    title Nacrt prijedloga aktivnosti
+    style.
+      body { font-family: Arial, sans-serif; margin: 30px; max-width: 500px; }
+      label { display: block; margin-top: 10px; font-weight: bold; }
+      input, textarea, select { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+      .dugmad { margin-top: 15px; display: flex; gap: 10px; }
+      #status { margin-top: 15px; font-weight: bold; }
+  body
+    h2 Nacrt prijedloga aktivnosti
+
+    form#formaNacrt
+      label(for='naslov') Naslov aktivnosti:
+      input#naslov(type='text', name='naslov')
+
+      label(for='opis') Kratki opis:
+      textarea#opis(name='opis', rows='4')
+
+      label(for='kategorija') Kategorija:
+      select#kategorija(name='kategorija')
+        option(value='') -- Odaberite kategoriju --
+        each kat in kategorije
+          option(value=kat)= kat
+
+      .dugmad
+        button#btnSacuvaj(type='button') Sačuvaj
+        button#btnObrisi(type='button') Obriši nacrt
+
+    p#status
+
+    script(src='/nacrtAjax.js')
