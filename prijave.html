@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Javni pregled prijava</title>
+</head>
+<body>
+    <h1>Javni pregled prijava</h1>
+    <ul id="lista-prijava"></ul>
+
+    <script>
+        fetch('/prijave')
+            .then(res => res.json())
+            .then(podaci => {
+                const ul = document.getElementById('lista-prijava');
+                podaci.forEach(p => {
+                    const li = document.createElement('li');
+                    li.textContent = `ID: ${p.id} - ${p.naziv}`;
+                    ul.appendChild(li);
+                });
+            })
+            .catch(err => console.error('Greška pri dohvatanju:', err));
+    </script>
+</body>
+</html>
